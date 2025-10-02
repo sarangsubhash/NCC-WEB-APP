@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadet Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+
+    <h2>Welcome, {{ cadet.Name }} ({{ cadet.RollNo }})</h2>
+    <p>Rank: {{ cadet.Rank }} | Year: {{ cadet.Year }} | Unit: {{ cadet.Unit }}</p>
+
+    <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Logout</a>
+    <hr>
+
+    <!-- Add Camp -->
+    <h4>Add Camp</h4>
+    <form action="{{ url_for('add_camp') }}" method="post" class="mb-4">
+        <input type="text" name="camp_name" class="form-control mb-2" placeholder="Camp Name" required>
+        <input type="text" name="location" class="form-control mb-2" placeholder="Location" required>
+        <input type="date" name="date" class="form-control mb-2" required>
+        <button class="btn btn-primary">Submit Camp</button>
+    </form>
+
+    <!-- My Camps -->
+    <h4>My Camps</h4>
+    <table class="table table-bordered">
+        <tr>
+            <th>Camp Name</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        {% for camp in camps %}
+        <tr>
+            <td>{{ camp.CampName }}</td>
+            <td>{{ camp.Location }}</td>
+            <td>{{ camp.Date }}</td>
+            <td>
+                {% if camp.Approved == 1 %}
+                    ✅ Approved
+                {% else %}
+                    ⏳ Pending
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <!-- Add Activity -->
+    <h4>Add Activity</h4>
+    <form action="{{ url_for('add_activity') }}" method="post" class="mb-4">
+        <input type="text" name="activity_name" class="form-control mb-2" placeholder="Activity Name" required>
+        <textarea name="description" class="form-control mb-2" placeholder="Description" required></textarea>
+        <input type="date" name="date" class="form-control mb-2" required>
+        <button class="btn btn-success">Submit Activity</button>
+    </form>
+
+    <!-- My Activities -->
+    <h4>My Activities</h4>
+    <table class="table table-bordered">
+        <tr>
+            <th>Activity</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        {% for act in activities %}
+        <tr>
+            <td>{{ act.ActivityName }}</td>
+            <td>{{ act.Description }}</td>
+            <td>{{ act.Date }}</td>
+            <td>
+                {% if act.Approved == 1 %}
+                    ✅ Approved
+                {% else %}
+                    ⏳ Pending
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

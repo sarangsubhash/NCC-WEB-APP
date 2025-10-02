@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Cadet</h2>
+<form method="post" class="row g-2">
+  <input class="form-control" name="name" value="{{cadet.Name}}" required>
+  <input class="form-control" name="rank" value="{{cadet.Rank}}">
+  <input class="form-control" name="year" value="{{cadet.Year}}">
+  <input class="form-control" name="unit" value="{{cadet.Unit}}">
+  <input class="form-control" name="phone" value="{{cadet.Phone}}">
+  <input class="form-control" name="email" value="{{cadet.Email}}">
+  <button class="btn btn-primary mt-2">Update</button>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Cadets</h2>
+
+<form method="post" class="row g-2 mb-4">
+  <input class="form-control" name="roll" placeholder="Roll No" required>
+  <input class="form-control" name="name" placeholder="Name" required>
+  <input class="form-control" name="rank" placeholder="Rank">
+  <input class="form-control" name="year" placeholder="Year">
+  <input class="form-control" name="phone" placeholder="Phone">
+  <input class="form-control" name="email" placeholder="Email">
+  <button class="btn btn-success mt-2">Add Cadet</button>
+</form>
+
+<table class="table table-bordered table-striped">
+  <tr>
+    <th>Roll No</th><th>Name</th><th>Rank</th><th>Year</th><th>Unit</th><th>Phone</th><th>Email</th><th>Actions</th>
+  </tr>
+  {% for c in cadets %}
+  <tr>
+    <td>{{c.RollNo}}</td><td>{{c.Name}}</td><td>{{c.Rank}}</td><td>{{c.Year}}</td>
+    <td>{{c.Unit}}</td><td>{{c.Phone}}</td><td>{{c.Email}}</td>
+    <td>
+      <a href="/edit_cadet/{{c.RollNo}}" class="btn btn-sm btn-warning">Edit</a>
+      <a href="/delete_cadet/{{c.RollNo}}" class="btn btn-sm btn-danger">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

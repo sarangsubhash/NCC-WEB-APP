@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Camp</h2>
+<form method="post" class="row g-2">
+  <input class="form-control" name="camp_name" value="{{camp.CampName}}" required>
+  <input class="form-control" name="location" value="{{camp.Location}}" required>
+  <input class="form-control" name="date" value="{{camp.Date}}" required>
+  <input class="form-control" name="roll" value="{{camp.RollNo}}" required>
+  <button class="btn btn-primary mt-2">Update</button>
+</form>
+{% endblock %}

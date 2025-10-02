@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Camps</h2>
+
+<form method="post" class="row g-2 mb-4">
+  <input class="form-control" name="camp_name" placeholder="Camp Name" required>
+  <input class="form-control" name="location" placeholder="Location" required>
+  <input class="form-control" name="date" placeholder="DD/MM/YYYY" required>
+  <input class="form-control" name="roll" placeholder="Cadet Roll No" required>
+  <button class="btn btn-success mt-2">Add Camp</button>
+</form>
+
+<table class="table table-bordered table-striped">
+  <tr>
+    <th>ID</th><th>Camp Name</th><th>Location</th><th>Date</th><th>Cadet Roll No</th><th>Actions</th>
+  </tr>
+  {% for camp in camps %}
+  <tr>
+    <td>{{camp.id}}</td><td>{{camp.CampName}}</td><td>{{camp.Location}}</td><td>{{camp.Date}}</td><td>{{camp.RollNo}}</td>
+    <td>
+      <a href="/edit_camp/{{camp.id}}" class="btn btn-sm btn-warning">Edit</a>
+      <a href="/delete_camp/{{camp.id}}" class="btn btn-sm btn-danger">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
